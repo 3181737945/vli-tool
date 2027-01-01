@@ -16,6 +16,10 @@ targets:
     deploymentTarget: "18.0"
     sources:
       - path: App
+    preBuildScripts:
+      - name: Decode App Icon
+        script: |
+          base64 -D -i "$SRCROOT/App/icon-base64.txt" -o "$SRCROOT/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
     info:
       path: App/Info.plist
       properties:
