@@ -1,0 +1,46 @@
+name: VLiTool
+options:
+  bundleIdPrefix: com.linlang
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  VLiTool:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: App
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: V力小助手
+        NSPhotoLibraryAddUsageDescription: 用于把登录二维码保存到相册，方便用另一台设备扫码确认登录
+        LSApplicationQueriesSchemes:
+          - tenvideo
+          - mqq
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIRequiresFullScreen: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.linlang.vli
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+schemes:
+  VLiTool:
+    build:
+      targets:
+        VLiTool: all
+    run:
+      config: Debug
+    archive:
+      config: Release
