@@ -523,7 +523,7 @@ final class APIClient {
         device: DeviceProfile
     ) async throws -> PriceCheckResult {
         let rpcData: [String: Any] = [
-            "hlwofferid": drama.hlwOfferID,
+            "hlwofferid": String(drama.hlwOfferID),
             "offerid": "1450021642",
             "platform": 7,
             "callerid": "1000005",
@@ -570,7 +570,7 @@ final class APIClient {
         param.removeValue(forKey: "guid")
         param["callerid"] = "1000005"
         let body: [String: Any] = [
-            "hlwofferid": drama.hlwOfferID,
+            "hlwofferid": String(drama.hlwOfferID),
             "aid": aid,
             "offerid": 1450021642,
             "pay_count": 1,
