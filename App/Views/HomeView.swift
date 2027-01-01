@@ -126,6 +126,14 @@ struct HomeView: View {
                             .foregroundStyle(.red)
                     }
                 }
+
+                Section {
+                    Text("By 琳琅")
+                        .font(.footnote)
+                        .foregroundStyle(.tertiary)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .listRowBackground(Color.clear)
+                }
             }
             .navigationTitle("首页")
             .refreshable {

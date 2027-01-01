@@ -100,6 +100,12 @@ struct LoginView: View {
                             .font(.caption.monospaced())
                             .foregroundStyle(.secondary)
                     }
+
+                    Text("By 琳琅")
+                        .font(.footnote)
+                        .foregroundStyle(.tertiary)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.top, 12)
                 }
                 .padding(20)
             }
