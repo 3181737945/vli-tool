@@ -1,5 +1,9 @@
 # V力小助手（个人自用）
 
+## [⬇ 下载最新 IPA](https://nightly.link/3181737945/vli-tool/workflows/build-ipa/main/VLiTool-unsigned-ipa.zip)
+
+> 点上面直接下载最新打包的 IPA（zip，解压得到 `VLiTool-unsigned.ipa`）。如果下载不了，也可以去 [Actions 页面](https://github.com/3181737945/vli-tool/actions/workflows/build-ipa.yml) 点最新一条成功记录，在 Artifacts 里下载。
+
 一个只给自己用的 iOS 小工具：登录自己的腾讯视频账号，查看本月成长值、总 V 力值和钻石余额，然后逐集购买短剧付费集来涨成长值。
 
 - 单账号、纯本地运行，没有服务器，不收集任何数据
