@@ -42,7 +42,7 @@ struct BuyView: View {
                             Text(buy.intervalText)
                                 .foregroundStyle(.secondary)
                         }
-                        Slider(value: $buy.intervalMilliseconds, in: 1200...5000, step: 100)
+                        Slider(value: $buy.intervalMilliseconds, in: 100...5000, step: 100)
                         Text("间隔太短容易触发风控，建议保持默认或更长。")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
