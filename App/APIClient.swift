@@ -61,7 +61,9 @@ final class APIClient {
         }
         if let jsonBody = jsonBody {
             request.httpBody = try JSONSerialization.data(withJSONObject: jsonBody, options: [])
-            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            if headers["Content-Type"] == nil {
+                request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            }
         }
         return request
     }
@@ -568,7 +570,7 @@ final class APIClient {
         let urlText = "https://vip.video.qq.com/fcgi-bin/comm_cgi"
             + "?name=SinglePayAccess&cmd=23803&otype=xjson"
         var headers = mobileHeaders(sessionInfo: sessionInfo, device: device, refererPath: "/h5/buy/drama.html")
-        headers["Content-Type"] = "application/json"
+        headers["Content-Type"] = "application/x-www-form-urlencoded"
         let request = try makeRequest(urlText: urlText, method: "POST", headers: headers, jsonBody: body)
         let response = try await perform(request)
         guard let json = response.json else {
@@ -601,7 +603,7 @@ final class APIClient {
         let urlText = "https://vip.video.qq.com/fcgi-bin/comm_cgi"
             + "?name=SinglePayDefray&cmd=25587&otype=xjson"
         var headers = mobileHeaders(sessionInfo: sessionInfo, device: device, refererPath: "/h5/buy/drama.html")
-        headers["Content-Type"] = "application/json"
+        headers["Content-Type"] = "application/x-www-form-urlencoded"
         let request = try makeRequest(urlText: urlText, method: "POST", headers: headers, jsonBody: body)
         let response = try await perform(request)
         guard let json = response.json else {
