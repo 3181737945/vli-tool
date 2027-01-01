@@ -50,3 +50,4 @@ GitHub Actions 的 ubuntu runner 上可直接 `./gradlew assembleDebug`。
   累计超上限停、余额读不到停、每买 10 集核对成长值没涨停、停止在集间生效。
 
 By 琳琅
+
