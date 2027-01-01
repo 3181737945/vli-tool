@@ -3,6 +3,7 @@ import SwiftUI
 struct BuyView: View {
     @EnvironmentObject private var app: AppViewModel
     @StateObject private var buy = BuyViewModel()
+    @FocusState private var numberFieldFocused: Bool
 
     var body: some View {
         NavigationStack {
@@ -20,8 +21,20 @@ struct BuyView: View {
                 }
 
                 Section("购买范围") {
-                    Stepper("起始集：第 \(buy.fromSet) 集", value: $buy.fromSet, in: 1...999)
-                    Stepper("结束集：第 \(buy.toSet) 集", value: $buy.toSet, in: 1...999)
+                    NumberInputRow(
+                        title: "起始集",
+                        value: $buy.fromSet,
+                        range: 1...999,
+                        unit: "集",
+                        focused: $numberFieldFocused
+                    )
+                    NumberInputRow(
+                        title: "结束集",
+                        value: $buy.toSet,
+                        range: 1...999,
+                        unit: "集",
+                        focused: $numberFieldFocused
+                    )
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
                             Text("每集间隔")
@@ -34,11 +47,12 @@ struct BuyView: View {
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
-                    Stepper(
-                        "本次最多花：\(buy.maxSpendDiamonds) 钻石",
+                    NumberInputRow(
+                        title: "本次最多花",
                         value: $buy.maxSpendDiamonds,
-                        in: 1...1000,
-                        step: 1
+                        range: 1...1000,
+                        unit: "钻石",
+                        focused: $numberFieldFocused
                     )
                 }
                 .disabled(buy.isBuying)
@@ -151,6 +165,14 @@ struct BuyView: View {
                     await buy.preview(app: app)
                 }
             }
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("完成") {
+                        numberFieldFocused = false
+                    }
+                }
+            }
             .alert("确认开始购买", isPresented: $buy.showConfirmation) {
                 Button("取消", role: .cancel) {}
                 Button("确认购买") {
@@ -160,5 +182,39 @@ struct BuyView: View {
                 Text(buy.confirmationText)
             }
         }
+    }
+}
+
+/// 数字行：可直接点输入框打字，也可点 +/- 微调。
+private struct NumberInputRow: View {
+    let title: String
+    @Binding var value: Int
+    let range: ClosedRange<Int>
+    let unit: String
+    var focused: FocusState<Bool>.Binding
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(title)
+            Spacer()
+            TextField(title, value: $value, format: .number)
+                .keyboardType(.numberPad)
+                .multilineTextAlignment(.center)
+                .textFieldStyle(.roundedBorder)
+                .frame(width: 76)
+                .focused(focused)
+                .onSubmit { clamp() }
+                .onChange(of: focused.wrappedValue) { _, isFocused in
+                    if !isFocused { clamp() }
+                }
+            Text(unit)
+                .foregroundStyle(.secondary)
+            Stepper(title, value: $value, in: range)
+                .labelsHidden()
+        }
+    }
+
+    private func clamp() {
+        value = min(max(value, range.lowerBound), range.upperBound)
     }
 }
