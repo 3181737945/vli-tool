@@ -11,8 +11,10 @@ final class APIClient {
         "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 
     private static let mobileUserAgent =
-        "Mozilla/5.0 (iPhone; CPU iPhone OS 16_1 like Mac OS X) AppleWebKit/605.1.15 " +
-        "(KHTML, like Gecko) Mobile/15E148 QQLiveBrowser/9.02.20 AppType/Store"
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 16_1 like Mac OS X) AppleWebKit/537.51.1 " +
+        "(KHTML, like Gecko) Mobile/11A465 QQLiveBrowser/9.02.20 AppType/UN " +
+        "WebKitCore/WKWebView iOS cellPhone/iPhone 13 pro max AppBuild/25992 " +
+        "ua_vversion_name/9.02.20.25992"
 
     private static let appVersion = "9.02.20.25992"
 
@@ -113,12 +115,24 @@ final class APIClient {
         cookies["_qimei_q36"] = device.qimei36
         cookies["_qimei_h38"] = device.h38
         cookies["app_ver"] = APIClient.appVersion
+        cookies["call_type"] = "1"
         cookies["deviceModel"] = "iPhone%2013%20pro%20max"
         cookies["systemVersion"] = "16.1"
-        cookies["vversion_platform_version"] = APIClient.appVersion
-        cookies["ctime"] = String(nowSeconds)
-        cookies["us_stamp"] = String(nowSeconds)
-        cookies["usid"] = String(nowMillis)
+        cookies["vversion_platform_version"] =
+            "sysver=ios16.1&device=iPhone&modify_time=&lang=zh_CN"
+        cookies["ctime"] = String(nowMillis)
+        cookies["us_stamp"] = String(nowMillis - 200000)
+        cookies["usid"] = String(nowMillis) + "823"
+        cookies["ussn"] = "1696418039000140"
+        cookies["qad_device_platform"] = "5"
+        cookies["v_login_time_init"] = String(nowSeconds)
+        cookies["v_next_refresh_time"] = "7200"
+        cookies["v_role"] = "0"
+        cookies["p_vuserid"] = "0"
+        cookies["isDarkMode"] = "0"
+        cookies["recommend_setting_code"] = "16"
+        cookies["recommend_switch_value"] = "0"
+        cookies["skp_mode"] = "0"
         cookies["video_guid"] = device.guid
         cookies["qq_domain_video_guid_verify"] = device.guid
         cookies.removeValue(forKey: "video_appid")
@@ -126,6 +140,7 @@ final class APIClient {
             "User-Agent": APIClient.mobileUserAgent,
             "Origin": "https://film.video.qq.com",
             "Referer": "https://film.video.qq.com" + refererPath,
+            "Accept": "application/json, text/plain, */*",
             "Cookie": cookieHeader(from: cookies)
         ]
     }
@@ -552,6 +567,7 @@ final class APIClient {
         let aid = "V0$$2:7$4:18882$5:\(drama.cid)$6:\(episode.vid)"
             + "$39:0$53:15$54:15$29:7_\(device.qimei36)$3:9.02.20$34:1"
         var param = publicParam(drama: drama, episode: episode, device: device)
+        param.removeValue(forKey: "guid")
         param["callerid"] = "1000005"
         let body: [String: Any] = [
             "hlwofferid": drama.hlwOfferID,
