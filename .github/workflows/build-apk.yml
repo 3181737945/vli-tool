@@ -9,6 +9,9 @@ on:
       - "android/**"
       - ".github/workflows/build-apk.yml"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -55,3 +58,11 @@ jobs:
           name: VLiTool-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish to latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk VLiTool.apk
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "最新版" --notes "自动打包的最新版"
+          gh release upload latest VLiTool.apk --clobber
