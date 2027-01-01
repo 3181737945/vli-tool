@@ -6,6 +6,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-latest
@@ -83,3 +86,10 @@ jobs:
           name: VLiTool-unsigned-ipa
           path: VLiTool-unsigned.ipa
           if-no-files-found: error
+
+      - name: Publish to latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "最新版" --notes "自动打包的最新版"
+          gh release upload latest VLiTool-unsigned.ipa --clobber
